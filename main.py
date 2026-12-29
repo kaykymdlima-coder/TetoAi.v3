@@ -1,5 +1,8 @@
 
 import json
+import shlex
+import subprocess
+import webbrowser
 
 with open("comandos.json", encoding="utf-8") as arquivo:
     comandos = json.load(arquivo)
@@ -21,8 +24,9 @@ def add_comando():
     if novocomando in comandos:
         print("Comando repetido!")
     else:
-        funcao = input("Digita a função do novo comando: ").strip()
-        comandos[novocomando] = funcao
+        tipo = input("Digita o TIPO do novo comando: ").strip()
+        acao  = input("Digita a AÇÃO do novo comando: ").strip()
+        comandos[novocomando] = {"tipo": tipo, "alvo": acao, "ativo": True}
         salvar()
 
 def rmv_comando():
@@ -34,8 +38,47 @@ def rmv_comando():
         salvar()
         print("Comando removido com sucesso!")
 
+def alt_comando():
+    altcomando = input("Qual comando deseja alterar?: ").lower().strip()
+    if altcomando not in comandos:
+        print("Comando não existe btl")
+    else:
+        opcao = input("Para mudar a função do comando digite 1, digite 2 para o estado do comando: ").strip()
+        if opcao == 1:
+            acao = input("Digite a nova ação do comando: ").strip()
+            comandos[altcomando]["alvo"] = acao
+            salvar()
+        elif opcao == 2:
+            opcaoativo = input("Digite '1' para tivar ou '0' para desativar o comando: ").strip().lower()
+            if opcaoativo == "1":
+                comandos[altcomando]["ativo"] = True
+                salvar()
+            else: 
+                comandos[altcomando]["ativo"] = False
+                salvar()
+
+def executar(funcao):
+    comando = comandos.get(funcao)
+    if comando is None or comando.get("ativo", False):
+        print("Ou o comando não existe ou está desativado! :O")
+        return
+    if comando["tipo"] == "site":
+        webbrowser.open(comando["alvo"])
+        return
+    if comando["tipo"] == "programa":
+        try:
+            subprocess.Popen(
+                shlex.split(comando["alvo"]),
+                stdout = subprocess.DEVNULL,
+                stderr = subprocess.DEVNULL,
+            )
+        except FileNotFoundError:
+            print("Ma ou o programa num existe ou sla!")
+
+print("Olá, TetoAIv3 viva e funcionando! >:D")
+
 while True: 
-    frase = input("Comando:").lower().strip()
+    frase = input("Qual o próximo comando:").lower().strip()
     if frase == "exit":
         print("Salvando e saindo do programa...")
         salvar()
@@ -46,18 +89,7 @@ while True:
         add_comando()
     elif frase == "rmv cmd":
         rmv_comando()
+    elif frase == "alt cmd":
+        alt_comando()
     else:
         print(buscar(frase))
-
-
-# nome = "teto"
-# tempo = "5"
-# *if frase == "hello teto":
-#    print(f"{nome} ouvindo por {tempo} segundos.")
-#    frase2 = input("Qual comando?:")
- #   if frase2 == "Open steam":
-  #      print("steam aberto")
-   # else:
-    #    print("nao encontrado")
-#
-#else: print("Não entendi sua fala")*/
