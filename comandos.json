@@ -1,9 +1,37 @@
 {
-  "open youtube": {"tipo": "site", "alvo": "https://youtube.com", "ativo": true},
-  "open sigaa": {"tipo": "site", "alvo": "https://si3.ufc.br/sigaa", "ativo": true},
-  "open telegram": {"tipo": "site", "alvo": "https://web.telegram.org", "ativo": true},
-  "open brave": {"tipo": "programa", "alvo": "brave", "ativo": true},
-  "open discord": {"tipo": "programa", "alvo": "discord", "ativo": true},
-  "open steam": {"tipo": "programa", "alvo": "steam", "ativo": true},
-  "open steins gate": {"tipo": "programa", "alvo": "steam steam://rungameid/412830", "ativo": true}
+  "open youtube": {
+    "tipo": "site",
+    "alvo": "https://youtube.com",
+    "ativo": true
+  },
+  "open sigaa": {
+    "tipo": "site",
+    "alvo": "https://si3.ufc.br/sigaa",
+    "ativo": true
+  },
+  "open telegram": {
+    "tipo": "site",
+    "alvo": "https://web.telegram.org",
+    "ativo": true
+  },
+  "open brave": {
+    "tipo": "programa",
+    "alvo": "brave",
+    "ativo": true
+  },
+  "open discord": {
+    "tipo": "programa",
+    "alvo": "discord",
+    "ativo": true
+  },
+  "open steam": {
+    "tipo": "programa",
+    "alvo": "steam",
+    "ativo": true
+  },
+  "open steins gate": {
+    "tipo": "programa",
+    "alvo": "steam steam://rungameid/412830",
+    "ativo": true
+  }
 }

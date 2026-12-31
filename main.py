@@ -4,15 +4,15 @@ import shlex
 import subprocess
 import webbrowser
 
+# Carrega os arquivos Json
 with open("comandos.json", encoding="utf-8") as arquivo:
     comandos = json.load(arquivo)
 
+
+# Funções
 def salvar():
     with open("comandos.json", "w", encoding="utf-8") as arquivo:
         json.dump(comandos, arquivo, indent=2, ensure_ascii=False)
-
-def buscar(frase):
-    return comandos.get(frase, "Comando não encontrado")
 
 def listar():
     print("Lista de Comandos:")
@@ -75,21 +75,31 @@ def executar(funcao):
         except FileNotFoundError:
             print("Ma ou o programa num existe ou sla!")
 
-print("Olá, TetoAIv3 viva e funcionando! >:D")
 
-while True: 
-    frase = input("Qual o próximo comando:").lower().strip()
-    if frase == "exit":
+# Tela seleção de comandos
+
+print("Olá, TetoAIv3 viva e funcionando! >:D")
+print("=====================================================================================================================================") 
+print("Lista de Ações: exit = Sair; list = Listar Comandos; add cmd = Adicionar omando; rmv cmd = Remover Comando; alt cmd = Alterar Comando")
+print("=====================================================================================================================================") 
+
+while True:
+    
+    cmd = input("Qual o próximo comando:").lower().strip()
+    if cmd == "exit":
         print("Salvando e saindo do programa...")
         salvar()
         break
-    elif frase == "open list":
+    elif cmd == "list":
         listar()
-    elif frase == "add cmd":
+    elif cmd == "add cmd":
         add_comando()
-    elif frase == "rmv cmd":
+    elif cmd == "rmv cmd":
         rmv_comando()
-    elif frase == "alt cmd":
+    elif cmd == "alt cmd":
         alt_comando()
     else:
-        print(buscar(frase))
+        print("Ação não reconhecida, deixa eu te dar uma mão!")
+        print("=====================================================================================================================================") 
+        print("Lista de Ações: exit = Sair; list = Listar Comandos; add cmd = Adicionar omando; rmv cmd = Remover Comando; alt cmd = Alterar Comando")
+        print("=====================================================================================================================================") 
